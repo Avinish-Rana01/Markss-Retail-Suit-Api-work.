@@ -1,0 +1,210 @@
+{
+  "info": {
+    "name": "Markss Retail Suit",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5072",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res && res.token) {",
+                  "  pm.collectionVariables.set('token', res.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"Admin\",\n  \"password\": \"123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Authorised",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "System Configuration",
+      "item": [
+        {
+          "name": "User Master",
+          "item": [
+            {
+              "name": "Get All Users",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/config/users",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "config", "users"]
+                }
+              }
+            },
+            {
+              "name": "Get User By ID",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/config/users/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "config", "users", "1"]
+                }
+              }
+            },
+            {
+              "name": "View User Permissions",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/config/users/1/permissions-view",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "config", "users", "1", "permissions-view"]
+                }
+              }
+            },
+            {
+              "name": "Create User",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"employeeId\": 1,\n  \"userName\": \"newuser\",\n  \"password\": \"123\",\n  \"userConfigType\": \"HQ\",\n  \"userModuleName\": \"HQ Operations\",\n  \"userMenuName\": \"Master Data Management\",\n  \"userSubMenuName\": \"Brand Master\",\n  \"storeId\": 0,\n  \"warehouseId\": 0\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/config/users",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "config", "users"]
+                }
+              }
+            },
+            {
+              "name": "Update User",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"employeeId\": 1,\n  \"roleId\": 1,\n  \"deptId\": 1,\n  \"designationId\": 1,\n  \"designation\": \"Manager\",\n  \"userName\": \"newuser\",\n  \"password\": \"123\",\n  \"status\": \"Active\",\n  \"userConfigType\": \"HQ\",\n  \"userModuleName\": \"HQ Operations\",\n  \"userMenuName\": \"Master Data Management\",\n  \"userSubMenuName\": \"Brand Master\",\n  \"storeId\": 0,\n  \"warehouseId\": 0\n}"
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/config/users/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "config", "users", "1"]
+                }
+              }
+            },
+            {
+              "name": "Toggle User Status",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/config/users/1/status",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "config", "users", "1", "status"]
+                }
+              }
+            },
+            {
+              "name": "Get User Dropdowns",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/config/users/dropdowns",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "config", "users", "dropdowns"]
+                }
+              }
+            },
+            {
+              "name": "Get Employee Details",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/config/users/employees/1",
+                  "host": ["{{baseUrl}}"],
+                  "path": ["api", "config", "users", "employees", "1"]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
